@@ -98,6 +98,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .plan li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .hotel{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--pine2);color:#fff}
 .hotel a{color:#fff;font-weight:700}
+.hacc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.hacc span{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;user-select:all;-webkit-user-select:all}.hacc small{font-size:12px;opacity:.75}.hacc b{font:700 16px/1.25 Inter,sans-serif;letter-spacing:.02em;word-break:break-all}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tomorrow{margin-top:14px;color:var(--mute);font-size:15px}
 @media(max-width:820px){.daycard{grid-template-columns:1fr}.daycard .ph{height:220px}}
@@ -430,7 +431,7 @@ function daycard(){
   $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(dayPhoto(j,g0,g),c.nom):c.id==='paris'?img(PARIS_PH,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
     <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-    ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a></div>`:''}
+    ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a>${j.hotel.acces?`<div class="hacc">${j.hotel.acces.map(x=>`<span><small>${esc(x.k)}</small><b>${esc(x.v)}</b></span>`).join('')}</div>`:''}</div>`:''}
     <div class="links">${lieux}${gl}</div>
   </div></article>`;
 }
