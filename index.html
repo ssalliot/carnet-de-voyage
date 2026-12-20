@@ -366,7 +366,7 @@ function header(){
   $('#titre').textContent=V.titre;
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+' '+V.fin.slice(0,4);
   $('#maj').textContent=lab(D.maj);
-  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a><a href="#route">Le trajet</a>`+(hasIR()?`<a href="#interrail">Interrail</a>`:'')+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('');
+  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a>`+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('')+(hasIR()?`<a href="#interrail">Interrail</a>`:'')+`<a href="#route">Le trajet</a>`;
   header2();irTrains();routeExtra();
 }
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
