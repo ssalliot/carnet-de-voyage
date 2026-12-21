@@ -106,8 +106,10 @@
      "programme": [
       "Pass Interrail : sur le quai, 5 à 10 min avant chaque train, active le trajet dans « Mon voyage » sur les deux pass (le switch passe en jaune). Au contrôle : « Mon pass » → « Afficher le billet », avec les résas de sièges et les pièces d'identité",
       "Arrivée à Zurich en milieu d'après-midi",
-      "Installation à l'hôtel, première balade dans la vieille ville",
-      "Le soir : concert à l'Ebrietas (Sauvageoness, Petit Bureau, Anger Mgmt), portes à 19 h 30, entrée 20 CHF en espèces uniquement"
+      "Installation à l'hôtel",
+      "Restaurant de la saucisse et de l'escalope",
+      "Tour des marchés de Noël",
+      "Bar métal Ebrietas (le concert, finalement trop fatigués !)"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
@@ -126,20 +128,32 @@
      "titre": "Zurich",
      "programme": [
       "City walk de Zurich (audioguide dans le guide)",
-      "Shopping (pantalon de ski)",
-      "Minigolf (à réserver)"
+      "Marchés de Noël partout",
+      "Huîtres, saucisse et lobster roll",
+      "Shopping (pantalon de ski et gants en soldes)",
+      "Concert hardcore au Werk21",
+      "Burger King de la gare"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
       "q": "VISIONAPARTMENTS Zweierstrasse Zürich"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Werk21",
+       "q": "Werk21 Dynamo Zürich"
+      }
+     ]
     },
     {
      "date": "2026-12-21",
      "ville": "zurich",
      "titre": "Zurich · Mont Titlis",
      "programme": [
-      "8h00 : excursion au Mont Titlis (billet GetYourGuide)"
+      "8h (réveil à 6h) : excursion au Mont Titlis",
+      "Lucerne, puis le Titlis : grotte de glace et Ice Flyer",
+      "Retour vers 19h",
+      "Cordon bleu Jumbo Jimbo"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
@@ -172,7 +186,8 @@
      ],
      "programme": [
       "Trajet par la ligne de l'Albula (viaducs classés UNESCO)",
-      "Fin d'après-midi : tour du lac gelé"
+      "Fin d'après-midi : tour du lac gelé",
+      "City walk de St-Moritz (audioguide dans le guide)"
      ],
      "hotel": {
       "nom": "Airbnb St-Moritz",
@@ -186,7 +201,7 @@
      "programme": [
       "Midi : resto d'altitude",
       "13h30 : Piz Nair (confirmé par mail)",
-      "City walk de St-Moritz (audioguide dans le guide)",
+      "Téléphérique vers le secteur d'Alp Trida ou d'Idjoch",
       "20h00 : fondue au Restaurant Stüvetta (confirmé)"
      ],
      "lieux": [
