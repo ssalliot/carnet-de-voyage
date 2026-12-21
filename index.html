@@ -366,7 +366,8 @@ function header(){
   $('#titre').textContent=V.titre;
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+' '+V.fin.slice(0,4);
   $('#maj').textContent=lab(D.maj);
-  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a>`+gids().map(g=>`<a href="#${g}">${esc(gname(g))}</a>`).join('')+(hasIR()?`<a href="#interrail">Interrail</a>`:'')+`<a href="#route">Le trajet</a>`;
+  const gEnd=g=>V.villes.filter(c=>c.du&&gid(c)===g).map(c=>c.au||c.du).sort().pop()||'',G=gids(),Gn=G.filter(g=>gEnd(g)>=today),Gp=G.filter(g=>gEnd(g)<today);
+  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a>`+[...Gn,...Gp].map(g=>`<a href="#${g}"${Gp.includes(g)?' class="past"':''}>${esc(gname(g))}</a>`).join('')+`<a href="#route">Le trajet</a>`;
   header2();irTrains();routeExtra();
 }
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
@@ -761,7 +762,7 @@ function view(){
   const other=D.voyages.find(t=>t!==V&&t.villes.some(c=>h===gid(c)||h.startsWith(gid(c)+'-')));
   if(other){setTrip(other,true);return}
   const vs=[...document.querySelectorAll('.view')];
-  let v=vs.find(e=>h===e.id||h.startsWith(e.id+'-'))||vs[0];if(v.id==='interrail'&&!hasIR())v=vs[0];
+  let v=vs.find(e=>h===e.id||h.startsWith(e.id+'-'))||vs[0];if(v.id==='interrail')v=vs[0];
   vs.forEach(e=>e.hidden=e!==v);
   document.body.classList.toggle('sub',v.id!=='jour');
   document.querySelectorAll('#navtop a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;a.toggleAttribute('aria-current',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}});
