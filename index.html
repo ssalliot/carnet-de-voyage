@@ -112,7 +112,7 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 @media(max-width:820px){.daycard{grid-template-columns:1fr}.daycard .ph{height:220px}}
 </style>
 <section id="jour" class="view"><div class="wrap">
-  <div class="sect-t"><h2 id="jourT">Aujourd'hui</h2><span class="hand" style="font-size:22px;color:var(--mute)">touche un jour pour le voir</span></div>
+  <div class="sect-t"><h2 id="jourT">Aujourd'hui</h2><span class="hand" style="font-size:22px;color:var(--mute)">touche un jour ou glisse pour changer</span></div>
   <div class="days" id="days" role="tablist" aria-label="Jours du voyage"></div>
   <div id="daycard"></div>
 </div></section>
@@ -776,6 +776,12 @@ function init(data){
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const el=document.getElementById(b.dataset.sc+'-stops');el.scrollBy({left:(el.querySelector('.stop')?.offsetWidth+14||300)*b.dataset.dir,behavior:'smooth'})});
   document.addEventListener('keydown',e=>{const el=e.target.closest?.('.stops');if(!el)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(el.querySelector('.stop')?.offsetWidth+14||300),behavior:'smooth'})}});
   document.addEventListener('click',e=>{const c=e.target.closest('[data-car]');if(c){const el=$('#'+c.dataset.car),a=el.firstElementChild;el.scrollBy({left:(a.offsetWidth+14)*(c.dataset.dir?1:-1),behavior:'smooth'});return}const b=e.target.closest('[data-bern]');if(!b)return;const el=$('#bern');el.scrollBy({left:(el.querySelector('.bslide').offsetWidth+14)*b.dataset.bern,behavior:'smooth'})});
+  {let x0=null,y0=0;const z=$('#jour');
+  z.addEventListener('touchstart',e=>{x0=null;if(e.touches.length!==1||e.target.closest('#days'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  z.addEventListener('touchcancel',()=>x0=null,{passive:true});
+  z.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy))return;
+    const n=V.jours[V.jours.findIndex(j=>j.date===cur)+(dx<0?1:-1)];if(!n)return;pick(n.date);
+    $('#daycard').animate?.([{transform:`translateX(${dx<0?40:-40}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})},{passive:true});}
   addEventListener('hashchange',view);
   setTrip(defTrip(),true);
 }
