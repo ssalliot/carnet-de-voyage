@@ -128,7 +128,7 @@
      "programme": [
       "City walk de Zurich (audioguide dans le guide)",
       "Marchés de Noël partout",
-      "Huîtres, saucisse et lobster roll",
+      "Saucisse et lobster roll",
       "Shopping (pantalon de ski et gants en soldes)",
       "Concert hardcore au Werk21",
       "Burger King de la gare"
@@ -213,9 +213,10 @@
      "ville": "stmoritz",
      "titre": "St-Moritz",
      "programme": [
-      "10h30 : Muottas Muragl",
-      "Déj à St-Moritz : pâtes à La Stella ?",
-      "20h00 : fondue au Restaurant Stüvetta (confirmé)"
+      "10h30 : Muottas Muragl, chocolat chaud au sommet",
+      "Déj à St-Moritz, au bord du lac",
+      "Balade au bord du lac de St-Moritz",
+      "20h45 : fondue à la Chesa al Parc"
      ],
      "lieux": [
       {
@@ -223,8 +224,8 @@
        "q": "Muottas Muragl"
       },
       {
-       "nom": "Restaurant Stüvetta",
-       "q": "Restaurant Stüvetta St. Moritz"
+       "nom": "Chesa al Parc",
+       "q": "Chesa al Parc St. Moritz"
       }
      ],
      "hotel": {
@@ -257,7 +258,7 @@
      "programme": [
       "Matinée libre à St-Moritz",
       "Ligne de la Bernina : glacier, Alp Grüm, viaduc hélicoïdal de Brusio",
-      "Réveillon à Varenna"
+      "Dîner de réveillon sur le pouce entre Bibiches, à Varenna"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -269,13 +270,19 @@
      "ville": "varenna",
      "titre": "Varenna · Noël",
      "programme": [
-      "City walk de Varenna (audioguide dans le guide)",
-      "Activité à caler"
+      "Déjeuner à l’ALMA Bistrot (réservation à confirmer)",
+      "City walk de Varenna (audioguide dans le guide)"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
       "q": "Tosca House Varenna"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "ALMA Bistrot",
+       "q": "ALMA Bistrot Varenna"
+      }
+     ]
     },
     {
      "date": "2026-12-26",
