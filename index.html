@@ -30,7 +30,6 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .ph{background:linear-gradient(135deg,var(--pine2),#3f7d68);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
-@media (orientation:landscape){#splash img{object-position:center top}}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -38,9 +37,10 @@ html{scroll-padding-top:72px}
 <body>
 <div id="splash" aria-hidden="true"><picture><source media="(orientation: landscape)" srcset="splash-paysage.jpg"><img src="splash-portrait.jpg" alt=""></picture></div>
 <style>
-#splash{position:fixed;inset:0;z-index:2147483647;background:#dfe7f0;animation:splash-fin .3s ease 2s forwards}
-#splash img{display:block;width:100%;height:100%;object-fit:cover}
-@media (orientation:landscape){#splash img{object-position:center top}}
+#splash{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#dfe7f0;animation:splash-fin .3s ease 2s forwards}
+#splash::before{content:"";position:absolute;inset:-40px;background:url(splash-portrait.jpg) center/cover;filter:blur(24px)}
+#splash img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+@media (orientation:landscape){#splash::before{background-image:url(splash-paysage.jpg)}}
 @keyframes splash-fin{to{opacity:0;visibility:hidden}}
 </style>
 
