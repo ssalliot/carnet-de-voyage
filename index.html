@@ -432,7 +432,7 @@ function daycard(){
   $('#daycard').innerHTML=`<article class="daycard"><div class="ph">${g?img(dayPhoto(j,g0,g),c.nom):c.id==='paris'?img(PARIS_PH,c.nom):''}<span class="lbl">${esc(c.nom)}</span></div><div class="dc">
     <div class="date">${esc(lab(j.date))}</div><h3>${esc(j.titre)}</h3>${legs}
     <ul class="plan">${(j.programme||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-    ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="${maps(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a>${j.hotel.acces?`<div class="hacc">${j.hotel.acces.map(x=>`<span><small>${esc(x.k)}</small><b>${esc(x.v)}</b></span>`).join('')}</div>`:''}</div>`:''}
+    ${j.hotel?`<div class="hotel"><span>Logement : <b>${esc(j.hotel.nom)}</b></span><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(j.hotel.q)}" target="_blank" rel="noopener">Itinéraire →</a>${j.hotel.acces?`<div class="hacc">${j.hotel.acces.map(x=>`<span><small>${esc(x.k)}</small><b>${esc(x.v)}</b></span>`).join('')}</div>`:''}</div>`:''}
     <div class="links">${lieux}${gl}</div>
   </div></article>`;
 }
@@ -726,26 +726,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- Onglet Interrail (voyages avec pass) ---------- */
 
 /* ---------- Le trajet : anecdotes et lectures (par voyage) ---------- */
-const EXTRA={noel2026:{anec:[
- {g:'zurich',k:'Zurich · 1916',h:'Dada est né dans un cabaret',p:"En pleine guerre, des artistes réfugiés ouvrent le Cabaret Voltaire au 1 de la Spiegelgasse et y inventent Dada : poèmes sans mots, costumes en carton, soirées volontairement absurdes. Au même moment, un exilé russe habite quelques maisons plus haut dans la même ruelle : Lénine. Le cabaret existe toujours, tu peux y boire un verre."},
- {g:'stmoritz',k:'St-Moritz · 1864',h:"Un pari a inventé les vacances d’hiver",p:"Fin de l'été 1864, l'hôtelier Johannes Badrutt parie avec quatre clients anglais : qu'ils reviennent en hiver, et s'ils n'aiment pas, il leur rembourse le voyage. Ils arrivent pour Noël et repartent à Pâques, bronzés et ravis. La mode est lancée, puis viennent le skeleton et le bobsleigh, inventés par ces Anglais qui s'ennuyaient sur la neige."},
- {g:'stmoritz',k:'Le 24 décembre · Bernina',h:'Le train qui tourne en rond',p:"À Brusio, la voie fait un tour complet sur un viaduc circulaire en pierre pour perdre de l'altitude sans pente trop raide : le train passe sous son propre pont. La ligne, ouverte en 1910, est inscrite au patrimoine mondial de l'Unesco depuis 2008, avec celle de l'Albula."},
- {g:'varenna',k:'Le 27 décembre · Brenner',h:'Le plus beau morceau est à la fin',p:"Entre Vérone et Innsbruck, le Railjet remonte la vallée de l'Adige, passe Bolzano puis franchit le col du Brenner. Les 35 dernières minutes, du col jusqu'à Innsbruck, sont les plus spectaculaires : la voie serpente à flanc de montagne. Fin décembre, la nuit tombe vers 16 h 30 : vous les verrez au crépuscule."},
- {g:'innsbruck',k:'Innsbruck · 1500',h:"Un toit d’or pour regarder la fête",p:"Le Petit Toit d'or est couvert de 2 657 tuiles de cuivre doré au feu. L'empereur Maximilien Ier l'a fait poser sur la loge d'où il regardait les tournois et les fêtes sur la place, en contrebas. L'or n'est que sur le toit : le reste de la maison est tout à fait ordinaire."},
- {g:'salzburg',k:'Près de Salzbourg · 1818',h:'Douce nuit, chantée à la guitare',p:"Le soir de Noël 1818, à Oberndorf, à une vingtaine de minutes de Salzbourg, le vicaire Joseph Mohr et l'organiste Franz Xaver Gruber chantent pour la première fois « Stille Nacht », Mohr à la guitare. La légende veut que des souris aient rongé l'orgue ; les historiens en doutent, mais la guitare, elle, existe toujours."},
- {g:'vienne',k:'Vienne · le 31 à minuit',h:'La Pummerin, puis la valse',p:"À minuit pile, la Pummerin, la plus grosse cloche d'Autriche, sonne dans la tour nord de la cathédrale Saint-Étienne. La première avait été fondue avec des canons laissés par l'armée ottomane après le siège de 1683. Juste après, tout Vienne danse sur « Le Beau Danube bleu ». Une heure plus tôt, la télé passe comme chaque année « Dinner for One », un sketch anglais de 1963."}
-],liens:[
- {u:'https://www.interrail.com/fr/plan-your-trip/trip-ideas/recommended-routes/classic-routes/across-the-alps',t:'Interrail : À travers les Alpes',d:"L'itinéraire officiel qui passe comme vous par St-Moritz, Tirano et Salzbourg."},
- {u:'https://rail.cc/blog/interrail-route-glacier-express',t:'rail.cc : Zurich, St-Moritz, Tirano',d:'Le récit d’un habitué de la ligne, avec ses arrêts préférés sur la Bernina.'},
- {u:'https://rail.cc/blog/interrail-winter',t:'rail.cc : Interrail en hiver',d:'Pourquoi partir en hiver, avec des photos du col de la Bernina sous la neige.'},
- {u:'https://www.seat61.com/trains-and-routes/munich-to-venice-by-railjet-train.htm',t:'Seat61 : le Railjet du Brenner',d:'Le guide de référence sur votre train du 27, avec photos et vidéo du col.'},
- {u:'https://showmethejourney.com/train-travel-info/journeys/from-innsbruck-to-verona-by-train/',t:'Show Me The Journey : Innsbruck – Vérone',d:'Le même trajet en photos et en vidéos, en hiver comme en été.'},
- {u:'https://www.kulm.com/en/hotel/',t:'Kulm Hotel : le pari de 1864',d:'L’histoire du pari de Badrutt racontée par l’hôtel où tout a commencé.'},
- {u:'https://www.wien.info/en/now-on/christmas/viennese-new-years-eve-364244',t:'Vienne : le Nouvel An à la viennoise',d:'Porte-bonheur, cloche, valse et saucisses : le réveillon comme les Viennois.'}
-]}};
-function routeExtra(){const el=$('#extra');if(!el)return;const X=EXTRA[V.id];if(!X){el.innerHTML='';return}
-  const ph=g=>{const G=V.guides[g]||{};return G.photo||''};
-  el.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h3 class="gh">Anecdotes de la route<span class="hand">à raconter dans le train</span></h3><div class="bnav"><button aria-label="Anecdote précédente" data-car="anec">‹</button><button aria-label="Anecdote suivante" data-car="anec" data-dir="1">›</button></div></div><div class="anec" id="anec">${X.anec.map(a=>`<article>${ph(a.g)?`<img loading="lazy" src="${esc(ph(a.g))}" alt="">`:''}<div class="t"><div class="k">${esc(a.k)}</div><h4>${esc(a.h)}</h4><p>${esc(a.p)}</p></div></article>`).join('')}</div></div>`}
+function routeExtra(){const el=$('#extra');if(el)el.innerHTML=''}
 function hasIR(){return !!(V&&(V.interrail||V.id==='noel2026'))}
 function irIds(){const el=$('#idcards');if(!el)return;const L=(V.identites||[]).filter(x=>x&&x.u);
   const APP='https://apps.apple.com/fr/app/id579547877';

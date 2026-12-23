@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-23",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -99,8 +99,7 @@
        "dep": "10:22",
        "de": "Paris Gare de Lyon",
        "arr": "14:26",
-       "a": "Zurich HB",
-       "info": "Billets dans iCloud Drive"
+       "a": "Zurich HB"
       }
      ],
      "programme": [
@@ -153,7 +152,7 @@
       "8h (réveil à 6h) : excursion au Mont Titlis",
       "Lucerne, puis le Titlis : grotte de glace et Ice Flyer",
       "Retour vers 19h",
-      "Cordon bleu Jumbo Jimbo"
+      "Cordon bleu Jimbo Jumbo"
      ],
      "hotel": {
       "nom": "VISIONAPARTMENTS Zweierstrasse",
@@ -186,28 +185,42 @@
      ],
      "programme": [
       "Trajet par la ligne de l'Albula (viaducs classés UNESCO)",
-      "Fin d'après-midi : tour du lac gelé",
-      "City walk de St-Moritz (audioguide dans le guide)"
+      "Piz Nair : vue panoramique incroyable",
+      "18h : Bobbies bar et billard",
+      "21h : restaurant italien La Stalla"
      ],
      "hotel": {
-      "nom": "Airbnb St-Moritz",
+      "nom": "Airbnb à St-Moritz",
       "q": "St. Moritz"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Piz Nair",
+       "q": "Piz Nair St. Moritz"
+      },
+      {
+       "nom": "Bobbies Bar",
+       "q": "Bobbies Bar St. Moritz"
+      },
+      {
+       "nom": "Ristorante La Stalla",
+       "q": "La Stalla St. Moritz"
+      }
+     ]
     },
     {
      "date": "2026-12-23",
      "ville": "stmoritz",
      "titre": "St-Moritz",
      "programme": [
-      "Midi : resto d'altitude",
-      "13h30 : Piz Nair (confirmé par mail)",
-      "Téléphérique vers le secteur d'Alp Trida ou d'Idjoch",
+      "10h30 : Muottas Muragl",
+      "Déj à St-Moritz",
       "20h00 : fondue au Restaurant Stüvetta (confirmé)"
      ],
      "lieux": [
       {
-       "nom": "Piz Nair",
-       "q": "Piz Nair St. Moritz"
+       "nom": "Muottas Muragl",
+       "q": "Muottas Muragl"
       },
       {
        "nom": "Restaurant Stüvetta",
@@ -215,7 +228,7 @@
       }
      ],
      "hotel": {
-      "nom": "Airbnb St-Moritz",
+      "nom": "Airbnb à St-Moritz",
       "q": "St. Moritz"
      }
     },
@@ -230,8 +243,7 @@
        "dep": "15:30",
        "de": "St-Moritz",
        "arr": "18:00",
-       "a": "Tirano",
-       "info": "Billets dans iCloud Drive"
+       "a": "Tirano"
       },
       {
        "mode": "train",
@@ -307,7 +319,7 @@
        "de": "Verona Porta Nuova",
        "arr": "16:32",
        "a": "Innsbruck Hbf",
-       "info": "Places réservées (iCloud Drive)"
+       "info": "Places réservées"
       }
      ],
      "programme": [
@@ -429,7 +441,7 @@
        "de": "Wien Westbahnhof",
        "arr": "14:42",
        "a": "Stuttgart Hbf",
-       "info": "Places réservées (iCloud Drive). Départ de Wien Westbahnhof, pas de Wien Hbf"
+       "info": "Places réservées. Départ de Wien Westbahnhof, pas de Wien Hbf"
       },
       {
        "mode": "train",
@@ -438,7 +450,7 @@
        "de": "Stuttgart Hbf",
        "arr": "18:06",
        "a": "Paris Est",
-       "info": "Places réservées (iCloud Drive). Correspondance de 12 min"
+       "info": "Places réservées. Correspondance de 12 min"
       }
      ],
      "programme": [
