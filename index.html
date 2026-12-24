@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carnet de voyage</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -32,17 +32,61 @@ img{display:block;max-width:100%}
 .ph img{width:100%;height:100%;object-fit:cover}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><picture><source media="(orientation: landscape)" srcset="splash-paysage.jpg"><img src="splash-portrait.jpg" alt=""></picture></div>
+<div id="splash" aria-hidden="true">
+<svg class="mts" viewBox="0 0 1200 400" preserveAspectRatio="none">
+<path fill="#1d5a46" d="M0 400V250L170 110L300 220L470 60L660 240L800 130L960 260L1080 160L1200 250V400Z"/>
+<path fill="#f6f4ef" d="M470 60L526 113L497 104L474 128L450 101L420 108ZM170 110L214 147L189 141L170 160L150 139L130 143ZM800 130L844 166L820 160L801 180L781 159L762 162Z"/>
+<path fill="#164a39" d="M0 400V320L230 230L430 340L640 250L880 350L1040 280L1200 330V400Z"/>
+</svg>
+<div class="mid"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f3b2e"/>
+  <!-- avion -->
+  <g transform="translate(262 168) rotate(-18) scale(1.05)" fill="#fff">
+    <rect x="-95" y="-14" width="190" height="28" rx="14"/>
+    <path d="M18 -10 L-28 -92 L-4 -92 L56 -10 Z"/>
+    <path d="M18 10 L-28 92 L-4 92 L56 10 Z"/>
+    <path d="M-70 -10 L-92 -48 L-76 -48 L-48 -10 Z"/>
+    <path d="M-70 10 L-92 48 L-76 48 L-48 10 Z"/>
+  </g>
+  <!-- train de profil -->
+  <path fill="#fff" d="M70 316 Q70 296 90 296 H320 C392 296 436 336 442 384 H90 Q70 384 70 364 Z"/>
+  <g fill="#0f3b2e">
+    <rect x="96" y="316" width="44" height="24" rx="8"/>
+    <rect x="156" y="316" width="44" height="24" rx="8"/>
+    <rect x="216" y="316" width="44" height="24" rx="8"/>
+    <rect x="276" y="316" width="44" height="24" rx="8"/>
+    <path d="M338 316 H352 C376 316 396 328 408 342 H338 Z"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="124" cy="398" r="14"/><circle cx="168" cy="398" r="14"/>
+    <circle cx="330" cy="398" r="14"/><circle cx="374" cy="398" r="14"/>
+  </g>
+  <rect x="56" y="414" width="400" height="12" rx="6" fill="#fff"/>
+</svg>
+
+<div class="k">Les Bibiches</div>
+<div class="t">Carnet de voyage</div>
+<div class="rail"><i></i></div>
+</div>
+</div>
 <style>
-#splash{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#dfe7f0;animation:splash-fin .3s ease 3s forwards}
-#splash::before{content:"";position:absolute;inset:-40px;background:url(splash-portrait.jpg) center/cover;filter:blur(24px)}
-#splash img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-@media (orientation:landscape){#splash::before{background-image:url(splash-paysage.jpg)}}
+#splash{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:2147483647;overflow:hidden;background:#0f3b2e;color:#f6f4ef;display:flex;align-items:center;justify-content:center;text-align:center;animation:splash-fin .3s ease 2s forwards}
+#splash .mts{position:absolute;left:0;bottom:0;width:100%;height:28%}
+#splash .mid{position:relative;padding:0 24px;margin-bottom:18vh}
+#splash .ic{display:block;width:clamp(96px,30vmin,220px);height:auto;margin:0 auto 2vmin;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#splash .k{font:600 clamp(24px,6vmin,44px)/1.2 Caveat,cursive;color:#e7b53b}
+#splash .t{font:800 clamp(30px,8vmin,64px)/1.1 Archivo,Inter,system-ui,sans-serif}
+#splash .rail{width:clamp(160px,44vmin,340px);height:6px;border-radius:3px;margin:3vmin auto 0;background:rgba(246,244,239,.2);overflow:hidden}
+#splash .rail i{display:block;height:100%;background:#d22630;transform-origin:left;animation:splash-rail 2s linear both}
+@keyframes splash-rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes splash-fin{to{opacity:0;visibility:hidden}}
 </style>
+<script>setTimeout(()=>document.getElementById('splash')?.remove(),2300)</script>
 
 <style>
 header{background:var(--pine);color:var(--snow);position:relative;overflow:hidden}
