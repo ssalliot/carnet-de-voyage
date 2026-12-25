@@ -518,6 +518,8 @@ function route(){
      ${P.map(q=>{const c=q.c,on=c.id===cur_;return `<a href="#${c.du?gid(c):'route'}"><circle cx="${q.x}" cy="${q.y}" r="${on?13:9}" fill="${on?'var(--red)':'var(--pine2)'}" stroke="var(--card)" stroke-width="3"/><text x="${q.x}" y="${q.y-20}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="18" fill="var(--ink)">${esc(c.nom)}</text>${c.du?`<text x="${q.x}" y="${q.y+32}" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="var(--mute)">${esc(pd(c.du).getDate()+'–'+pd(c.au).getDate()+' '+MOIS[pd(c.au).getMonth()])}</text>`:''}</a>`}).join('')}</svg>`;
   }
   $('#map').innerHTML=svg;
+  let lg=$('#maplg');if(!lg){lg=document.createElement('p');lg.id='maplg';lg.style.cssText='margin:8px 0 0;font-size:14px;color:var(--mute)';$('#map').after(lg)}
+  lg.textContent=V.gares?'Trait plein : trains déjà pris · pointillés : à venir · touche une gare pour voir son nom':'';
   routeMap(all,cur_);
   const tot=Math.round((pd(V.fin)-pd(V.debut))/864e5);
   const nb=all.filter(c=>c.du).map(c=>({c,n:Math.round((pd(c.au)-pd(c.du))/864e5)}));
@@ -692,6 +694,18 @@ function gps(onoff){
 
 /* ---------- Carte du trajet sur fond de carte ---------- */
 let RMAP=null;
+/* tous les trains, gare par gare : plein = déjà fait, pointillé = à venir */
+function railMap(L,m){
+  const G=V.gares,now=new Date(),pts=[],st={},done=(d,h)=>new Date(d+'T'+(h||'23:59'))<=now;
+  V.jours.forEach(j=>[...(j.trajets||[]).filter(t=>t.mode==='train'),...(j.extras||[])].forEach(t=>{
+    const a=G[t.de],b=G[t.a];if(!a||!b)return;
+    const k=t.de+'>'+t.a,r=t.a+'>'+t.de,via=V.vias?.[k]||[...(V.vias?.[r]||[])].reverse(),ll=[a,...via,b],ok=done(j.date,t.arr||t.dep);
+    L.polyline(ll,{color:'#fff',weight:6,opacity:.8}).addTo(m);
+    L.polyline(ll,{color:'#d23b2a',weight:3,dashArray:ok?null:'6 7'}).addTo(m);
+    pts.push(...ll);st[t.de]=a;st[t.a]=b;}));
+  Object.entries(st).forEach(([n,p])=>L.circleMarker(p,{radius:4,color:'#0f3b2e',weight:2,fillColor:'#fff',fillOpacity:1}).addTo(m).bindTooltip(esc(n),{direction:'top',className:'rtip'}));
+  return L.latLngBounds(pts);
+}
 async function routeMap(all,cur_){
   let L;try{L=await leaflet()}catch(e){return}
   const box=$('#map');if(RMAP){RMAP.remove();RMAP=null}
@@ -699,12 +713,13 @@ async function routeMap(all,cur_){
   const m=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true});RMAP=m;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
   const ret=[...all,all[0]],ll=ret.map(c=>[c.lat,c.lon]);
-  L.polyline(ll,{color:'#0f3b2e',weight:7,opacity:.15}).addTo(m);
-  const line=L.polyline(ll,{color:'#d23b2a',weight:3,dashArray:'8 7'}).addTo(m);
+  let bb;
+  if(V.gares)bb=railMap(L,m);
+  else{L.polyline(ll,{color:'#0f3b2e',weight:7,opacity:.15}).addTo(m);bb=L.polyline(ll,{color:'#d23b2a',weight:3,dashArray:'8 7'}).addTo(m).getBounds();}
   all.forEach(c=>{const on=c.id===cur_,mk=L.circleMarker([c.lat,c.lon],{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#d23b2a':'#0f3b2e',fillOpacity:1}).addTo(m);
     mk.bindTooltip(esc(c.nom),{permanent:true,direction:'top',offset:[0,-8],className:'rtip'});
     mk.on('click',()=>{location.hash=c.du?gid(c):'route'})});
-  m._bb=line.getBounds();refitRoute();setTimeout(refitRoute,200);
+  m._bb=bb;refitRoute();setTimeout(refitRoute,200);
 }
 function refitRoute(){if(!RMAP||!RMAP.getContainer().offsetWidth)return;RMAP.invalidateSize();RMAP.fitBounds(RMAP._bb,{padding:[36,36]})}
 addEventListener('hashchange',()=>{if(location.hash==='#route')setTimeout(refitRoute,60)});
