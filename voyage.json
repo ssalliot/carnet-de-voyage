@@ -299,8 +299,9 @@
       "15h00 : visite de Bellagio et gin tonic",
       "16h30 : coucher de soleil au balcon de l’appartement, avec des bières chaudes",
       "18h06 : train pour Lecco",
-      "19h00 : bar Shamrock à Lecco",
-      "22h00 : dernier train pour Varenna"
+      "19h30 : marché de Noël et son fameux vin brûlé",
+      "19h30 : bar et dîner au Shamrock",
+      "21h00 : train retour pour Varenna"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -328,7 +329,7 @@
       },
       {
        "de": "Lecco",
-       "dep": "22:00",
+       "dep": "21:00",
        "a": "Varenna-Esino"
       }
      ]
@@ -341,7 +342,9 @@
       "9h30 : randonnée vers Bellano",
       "12h00 : déjeuner à Bellano",
       "14h00 : retour à Varenna en train",
-      "14h30 : city walk de Varenna (audioguide dans le guide)"
+      "14h30 : city walk de Varenna (audioguide dans le guide)",
+      "Fin d’après-midi : Bellagio ?",
+      "Resto du soir ?"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -396,12 +399,23 @@
      ],
      "programme": [
       "Grosse journée de train : passage du col du Brenner",
-      "Soirée dans la vieille ville illuminée"
+      "Soirée dans la vieille ville illuminée",
+      "Bars à 13 min à pied : Treibhaus et Zappa Music Bar"
      ],
      "hotel": {
       "nom": "Hotel Neue Post",
       "q": "Hotel Neue Post Innsbruck"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Treibhaus",
+       "q": "Treibhaus Innsbruck"
+      },
+      {
+       "nom": "Zappa Music Bar",
+       "q": "Zappa Music Bar Innsbruck"
+      }
+     ]
     },
     {
      "date": "2026-12-28",
@@ -409,12 +423,18 @@
      "titre": "Innsbruck",
      "programme": [
       "City walk de Innsbruck (audioguide dans le guide)",
-      "Activité à caler"
+      "Audioversum, le musée du son et des perceptions"
      ],
      "hotel": {
       "nom": "Hotel Neue Post",
       "q": "Hotel Neue Post Innsbruck"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Audioversum",
+       "q": "Audioversum Innsbruck"
+      }
+     ]
     },
     {
      "date": "2026-12-29",
@@ -433,7 +453,7 @@
      ],
      "programme": [
       "City walk de Salzbourg (audioguide dans le guide)",
-      "Concert de Mozart à trouver"
+      "Restos et bars à trouver"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -445,7 +465,8 @@
      "ville": "salzburg",
      "titre": "Salzbourg",
      "programme": [
-      "City pass pris, activités à choisir"
+      "City pass pris, activités à choisir",
+      "Concert de Mozart à trouver"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -468,13 +489,24 @@
       }
      ],
      "programme": [
-      "Soir : Silvesterpfad, la grande fête de rue du Nouvel An dans le centre",
-      "Minuit : la cloche Pummerin de la cathédrale Saint-Étienne sonne la nouvelle année"
+      "De 14h à 2h : Silvesterpfad, le sentier de la Saint-Sylvestre",
+      "Soirée gothique post-rock à la Viper Room ?",
+      "Minuit : la Pummerin, grande cloche de la cathédrale Saint-Étienne, puis la valse dans les rues sur le Beau Danube bleu"
      ],
      "hotel": {
       "nom": "Hotel Bellevue Wien",
       "q": "Hotel Bellevue Wien"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Stephansplatz",
+       "q": "Stephansplatz Wien"
+      },
+      {
+       "nom": "Viper Room",
+       "q": "Viper Room Wien"
+      }
+     ]
     },
     {
      "date": "2027-01-01",
@@ -526,7 +558,8 @@
       }
      ],
      "programme": [
-      "Retour à la maison"
+      "Retour à la maison",
+      "Commander les nouilles au Fukuyama"
      ]
     }
    ],
