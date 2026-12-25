@@ -46,15 +46,15 @@ header{padding-top:env(safe-area-inset-top)}
 <div class="mid"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#0f3b2e"/>
   <!-- avion -->
-  <g transform="translate(262 168) rotate(-18) scale(1.05)" fill="#fff">
+  <g class="av"><g transform="translate(262 168) rotate(-18) scale(1.05)" fill="#fff">
     <rect x="-95" y="-14" width="190" height="28" rx="14"/>
     <path d="M18 -10 L-28 -92 L-4 -92 L56 -10 Z"/>
     <path d="M18 10 L-28 92 L-4 92 L56 10 Z"/>
     <path d="M-70 -10 L-92 -48 L-76 -48 L-48 -10 Z"/>
     <path d="M-70 10 L-92 48 L-76 48 L-48 10 Z"/>
-  </g>
+  </g></g>
   <!-- train de profil -->
-  <path fill="#fff" d="M70 316 Q70 296 90 296 H320 C392 296 436 336 442 384 H90 Q70 384 70 364 Z"/>
+  <g class="tr"><path fill="#fff" d="M70 316 Q70 296 90 296 H320 C392 296 436 336 442 384 H90 Q70 384 70 364 Z"/>
   <g fill="#0f3b2e">
     <rect x="96" y="316" width="44" height="24" rx="8"/>
     <rect x="156" y="316" width="44" height="24" rx="8"/>
@@ -67,6 +67,7 @@ header{padding-top:env(safe-area-inset-top)}
     <circle cx="330" cy="398" r="14"/><circle cx="374" cy="398" r="14"/>
   </g>
   <rect x="56" y="414" width="400" height="12" rx="6" fill="#fff"/>
+</g>
 </svg>
 
 <div class="k">Les Bibiches</div>
@@ -83,6 +84,13 @@ header{padding-top:env(safe-area-inset-top)}
 #splash .t{font:800 clamp(30px,8vmin,64px)/1.1 Archivo,Inter,system-ui,sans-serif}
 #splash .rail{width:clamp(160px,44vmin,340px);height:6px;border-radius:3px;margin:3vmin auto 0;background:rgba(246,244,239,.2);overflow:hidden}
 #splash .rail i{display:block;height:100%;background:#d22630;transform-origin:left;animation:splash-rail 2s linear both}
+#splash .av{animation:splash-avion 1.6s cubic-bezier(.2,.7,.3,1) both}
+#splash .tr{animation:splash-train 1.2s cubic-bezier(.2,.7,.3,1) both}
+#splash .k{animation:splash-monte .7s ease .25s both}
+#splash .t{animation:splash-monte .7s ease .4s both}
+@keyframes splash-avion{from{transform:translate(-70px,45px);opacity:0}to{transform:none;opacity:1}}
+@keyframes splash-train{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes splash-monte{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @keyframes splash-rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes splash-fin{to{opacity:0;visibility:hidden}}
 </style>
