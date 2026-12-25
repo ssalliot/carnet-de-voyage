@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-25",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -214,9 +214,9 @@
      "titre": "St-Moritz",
      "programme": [
       "10h30 : Muottas Muragl, chocolat chaud au sommet",
-      "Déj à St-Moritz, au bord du lac",
+      "Déj : bolognaises au bord du lac de St-Moritz",
       "Balade au bord du lac de St-Moritz",
-      "20h45 : fondue à la Chesa al Parc"
+      "20h00 : fondue au Restaurant Stüvetta, après 1 km de côte (l’équivalent de 34 étages !)"
      ],
      "lieux": [
       {
@@ -224,8 +224,8 @@
        "q": "Muottas Muragl"
       },
       {
-       "nom": "Chesa al Parc",
-       "q": "Chesa al Parc St. Moritz"
+       "nom": "Restaurant Stüvetta",
+       "q": "Restaurant Stüvetta St. Moritz"
       }
      ],
      "hotel": {
@@ -256,22 +256,14 @@
       }
      ],
      "programme": [
-      "Matinée libre à St-Moritz",
-      "Ligne de la Bernina : glacier, Alp Grüm, viaduc hélicoïdal de Brusio",
-      "Dîner de réveillon sur le pouce entre Bibiches, à Varenna"
-     ],
-     "hotel": {
-      "nom": "Hotel Tosca House 2",
-      "q": "Tosca House Varenna"
-     }
-    },
-    {
-     "date": "2026-12-25",
-     "ville": "varenna",
-     "titre": "Varenna · Noël",
-     "programme": [
-      "Déjeuner à l’ALMA Bistrot (réservation à confirmer)",
-      "City walk de Varenna (audioguide dans le guide)"
+      "10h00 : check-out de l’Airbnb",
+      "10h30 : bagages à la consigne de la gare",
+      "11h00 : balade autour du lac (1h30 de bonheur) avec un petit vin chaud breton",
+      "15h30 : l’inoubliable Bernina Express",
+      "19h34 : gare de Varenna ratée, descente à Mandello del Lario",
+      "20h12 : train en sens inverse vers Varenna",
+      "20h45 : récupération des clés de l’hôtel",
+      "21h00 : réveillon à l’Alma Fine Dining (pizza)"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -279,10 +271,23 @@
      },
      "lieux": [
       {
-       "nom": "ALMA Bistrot",
-       "q": "ALMA Bistrot Varenna"
+       "nom": "Alma Fine Dining",
+       "q": "ALMA Fine Dining Restaurant Varenna"
       }
      ]
+    },
+    {
+     "date": "2026-12-25",
+     "ville": "varenna",
+     "titre": "Varenna · Noël",
+     "programme": [
+      "9h30 : city walk de Varenna (audioguide dans le guide)",
+      "Midi : croisière en bateau"
+     ],
+     "hotel": {
+      "nom": "Hotel Tosca House 2",
+      "q": "Tosca House Varenna"
+     }
     },
     {
      "date": "2026-12-26",
