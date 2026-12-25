@@ -285,7 +285,10 @@
       "12h00 : déjeuner au ristorante Alberto",
       "13h00 : croisière en bateau",
       "15h00 : visite de Bellagio et gin tonic",
-      "16h30 : coucher de soleil au balcon de l’appartement, avec des bières chaudes"
+      "16h30 : coucher de soleil au balcon de l’appartement, avec des bières chaudes",
+      "18h06 : train pour Lecco",
+      "19h00 : bar Shamrock à Lecco",
+      "22h00 : dernier train pour Varenna"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -299,6 +302,10 @@
       {
        "nom": "Bellagio",
        "q": "Bellagio, lac de Côme"
+      },
+      {
+       "nom": "Bar Shamrock",
+       "q": "Shamrock pub Lecco"
       }
      ]
     },
@@ -394,7 +401,8 @@
       }
      ],
      "programme": [
-      "Après-midi : city walk dans la vieille ville"
+      "City walk de Salzbourg (audioguide dans le guide)",
+      "Concert de Mozart à trouver"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -406,8 +414,7 @@
      "ville": "salzburg",
      "titre": "Salzbourg",
      "programme": [
-      "City walk de Salzbourg (audioguide dans le guide)",
-      "Activité à caler"
+      "City pass pris, activités à choisir"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
