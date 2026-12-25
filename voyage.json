@@ -281,25 +281,47 @@
      "ville": "varenna",
      "titre": "Varenna · Noël",
      "programme": [
-      "9h30 : city walk de Varenna (audioguide dans le guide)",
-      "Midi : croisière en bateau"
+      "9h30 : ascension vers le château (fermé)",
+      "12h00 : déjeuner au ristorante Alberto",
+      "13h00 : croisière en bateau",
+      "15h00 : visite de Bellagio et gin tonic",
+      "16h30 : coucher de soleil au balcon de l’appartement, avec des bières chaudes"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
       "q": "Tosca House Varenna"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Ristorante Alberto",
+       "q": "Ristorante Alberto Varenna"
+      },
+      {
+       "nom": "Bellagio",
+       "q": "Bellagio, lac de Côme"
+      }
+     ]
     },
     {
      "date": "2026-12-26",
      "ville": "varenna",
      "titre": "Varenna",
      "programme": [
-      "Activité à caler"
+      "9h30 : randonnée vers Bellano",
+      "12h00 : déjeuner à Bellano",
+      "14h00 : retour à Varenna en train",
+      "14h30 : city walk de Varenna (audioguide dans le guide)"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
       "q": "Tosca House Varenna"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Bellano",
+       "q": "Bellano, lac de Côme"
+      }
+     ]
     },
     {
      "date": "2026-12-27",
