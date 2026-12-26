@@ -39,9 +39,8 @@ header{padding-top:env(safe-area-inset-top)}
 <body>
 <div id="splash" aria-hidden="true">
 <svg class="mts" viewBox="0 0 1200 400" preserveAspectRatio="none">
-<path fill="#1d5a46" d="M0 400V250L170 110L300 220L470 60L660 240L800 130L960 260L1080 160L1200 250V400Z"/>
-<path fill="#f6f4ef" d="M470 60L526 113L497 104L474 128L450 101L420 108ZM170 110L214 147L189 141L170 160L150 139L130 143ZM800 130L844 166L820 160L801 180L781 159L762 162Z"/>
-<path fill="#164a39" d="M0 400V320L230 230L430 340L640 250L880 350L1040 280L1200 330V400Z"/>
+<g class="loin"><path fill="#1d5a46" d="M0 400V250L170 110L300 220L470 60L660 240L800 130L960 260L1080 160L1200 250V400Z"/><path fill="#f6f4ef" d="M470 60L526 113L497 104L474 128L450 101L420 108ZM170 110L214 147L189 141L170 160L150 139L130 143ZM800 130L844 166L820 160L801 180L781 159L762 162Z"/></g>
+<g class="pres"><path fill="#164a39" d="M0 400V320L230 230L430 340L640 250L880 350L1040 280L1200 330V400Z"/></g>
 </svg>
 <div class="mid"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#0f3b2e"/>
@@ -91,6 +90,11 @@ header{padding-top:env(safe-area-inset-top)}
 @keyframes splash-avion{from{transform:translate(-70px,45px);opacity:0}to{transform:none;opacity:1}}
 @keyframes splash-train{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
 @keyframes splash-monte{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#splash .mts{width:120%}
+#splash .loin{animation:splash-loin 2.4s linear both}
+#splash .pres{animation:splash-pres 2.4s linear both}
+@keyframes splash-loin{to{transform:translateX(-50px)}}
+@keyframes splash-pres{to{transform:translateX(-150px)}}
 @keyframes splash-rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes splash-fin{to{opacity:0;visibility:hidden}}
 </style>
