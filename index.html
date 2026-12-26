@@ -557,7 +557,8 @@ function conv(t){
 }
 const E=t=>esc(conv(t));
 const PARIS_PH='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg';
-const goUrl=(st,i)=>{const d=st[i].lat+','+st[i].lon,o=i?st[i-1].lat+','+st[i-1].lon:'';return 'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o:'')+'&destination='+d+'&travelmode=walking'};
+/* itinéraire à pied depuis la position actuelle (pas d'origine) */
+const goUrl=(st,i)=>'https://www.google.com/maps/dir/?api=1&destination='+st[i].lat+','+st[i].lon+'&travelmode=walking';
 const PAYS={AT:'Autriche',CH:'Suisse',CV:'Cap-Vert',ES:'Espagne',FR:'France',GB:'Royaume-Uni',HR:'Croatie',IT:'Italie',MA:'Maroc',PT:'Portugal',TH:'Thaïlande',US:'États-Unis',DE:'Allemagne',BE:'Belgique',NL:'Pays-Bas',GR:'Grèce',IE:'Irlande',CZ:'Tchéquie',HU:'Hongrie',PL:'Pologne',NO:'Norvège',SE:'Suède',DK:'Danemark',IS:'Islande',JP:'Japon',CA:'Canada',MX:'Mexique',TN:'Tunisie',TR:'Turquie',MT:'Malte'};
 const pays=c=>PAYS[c]||c;
 function curLine(g){
