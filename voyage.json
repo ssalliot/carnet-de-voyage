@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25",
+ "maj": "2026-12-26",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -340,11 +340,11 @@
      "titre": "Varenna",
      "programme": [
       "9h30 : randonnée vers Bellano",
-      "12h00 : déjeuner à Bellano",
-      "14h00 : retour à Varenna en train",
+      "12h00 : déjeuner pas top à Bellano",
       "14h30 : city walk de Varenna (audioguide dans le guide)",
-      "Fin d’après-midi : Bellagio ?",
-      "Resto du soir ?"
+      "15h00 : retour à Varenna en train",
+      "16h00 : apéro au bord du lac",
+      "20h00 : dîner au Al Prato"
      ],
      "hotel": {
       "nom": "Hotel Tosca House 2",
@@ -354,12 +354,16 @@
       {
        "nom": "Bellano",
        "q": "Bellano, lac de Côme"
+      },
+      {
+       "nom": "Al Prato",
+       "q": "Al Prato Varenna"
       }
      ],
      "extras": [
       {
        "de": "Bellano",
-       "dep": "14:00",
+       "dep": "15:00",
        "a": "Varenna-Esino"
       }
      ]
@@ -422,8 +426,9 @@
      "ville": "innsbruck",
      "titre": "Innsbruck",
      "programme": [
-      "City walk de Innsbruck (audioguide dans le guide)",
-      "Audioversum, le musée du son et des perceptions"
+      "10h00 : city walk de Innsbruck (audioguide dans le guide)",
+      "Après-midi : Audioversum, le musée du son et des perceptions",
+      "20h30 : soirée tyrolienne avec la famille Gundolf"
      ],
      "hotel": {
       "nom": "Hotel Neue Post",
