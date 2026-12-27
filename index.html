@@ -153,7 +153,9 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .dc h3{font-size:clamp(26px,3.4vw,36px);margin:4px 0 14px}
 .ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--bg)}
 .ticket .t{font:800 22px/1 Archivo,sans-serif}
-.ticket .st{font-weight:600}
+.ticket .st{font-weight:600;grid-column:1/-1;grid-row:2;text-align:center;white-space:nowrap;font-size:14px;font-size:min(17px,calc(100cqi / (var(--n) * .59)))}
+.ticket{container-type:inline-size}
+.ticket .t{grid-row:1}.ticket .t+.st+.t{grid-column:3;justify-self:end}
 .ticket .num{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .ticket .ar{color:var(--red);font-weight:800}
 .tkb{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;margin-top:4px}.irtr .tkb{grid-column:auto;margin-top:0;white-space:nowrap}
@@ -489,7 +491,7 @@ function dayPhoto(j,g0,g){
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
   const nj=Math.round((pd(V.debut)-pd(today))/864e5);$('#jourT').textContent=cur===today?"Aujourd'hui":(nj>0&&cur===V.debut?"On n'a jamais été aussi près !":'Ce jour-là');
-  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:''}</div>`).join('');
+  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st" style="--n:${(t.de+t.a).length+3}">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:''}</div>`).join('');
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
   const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a>`:'';
