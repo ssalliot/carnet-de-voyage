@@ -155,6 +155,8 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .ticket .t{font:800 22px/1 Archivo,sans-serif}
 .ticket .st{font-weight:600;grid-column:1/-1;grid-row:2;text-align:center;white-space:nowrap;font-size:14px;font-size:min(17px,calc(100cqi / (var(--n) * .59)))}
 .ticket{container-type:inline-size}
+.ticket .ln{grid-row:1;grid-column:2;display:flex;align-items:center;gap:8px;color:var(--red)}
+.ticket .ln::before,.ticket .ln::after{content:"";flex:1;border-top:3px dotted currentColor;opacity:.55}
 .ticket .t{grid-row:1}.ticket .t+.st+.t{grid-column:3;justify-self:end}
 .ticket .num{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .ticket .ar{color:var(--red);font-weight:800}
@@ -491,7 +493,7 @@ function dayPhoto(j,g0,g){
 function daycard(){
   const j=dayOf(cur),c=city(j.ville),g0=gid(c),g=V.guides[g0];
   const nj=Math.round((pd(V.debut)-pd(today))/864e5);$('#jourT').textContent=cur===today?"Aujourd'hui":(nj>0&&cur===V.debut?"On n'a jamais été aussi près !":'Ce jour-là');
-  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="st" style="--n:${(t.de+t.a).length+3}">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:''}</div>`).join('');
+  const legs=(j.trajets||[]).map(t=>`<div class="ticket"><span class="t">${esc(t.dep)}</span><span class="ln" aria-hidden="true">${modeIc(t.mode)}</span><span class="st" style="--n:${(t.de+t.a).length+3}">${esc(t.de)} <span class="ar">→</span> ${esc(t.a)}</span><span class="t">${esc(t.arr)}</span><span class="num">${esc(MODE[t.mode]||'Train')}${t.num?' '+esc(t.num):''}${t.info?' · '+esc(t.info):''}</span>${t.billet?`<a class="tkb" href="${esc(t.billet)}" target="_blank" rel="noopener">Ouvrir les billets</a>`:''}</div>`).join('');
   const lieux=(j.lieux||[]).map(l=>`<a class="btn alt" href="${maps(l.q)}" target="_blank" rel="noopener">${esc(l.nom)} sur Maps</a>`).join('');
   const i=V.jours.indexOf(j),nx=V.jours[i+1];
   const gl=g?`<a class="btn" href="#${g0}">Guide de ${esc(c.nom)}</a>`:'';
@@ -563,6 +565,12 @@ function conv(t){
 }
 const E=t=>esc(conv(t));
 const PARIS_PH='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg';
+/* pictogramme du mode de transport, au milieu de la ligne pointillée */
+const modeIc=m=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="${{
+  avion:'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.500-1 3.500 1v-1.5L13 19v-5.500z',
+  bus:'M4 16c0 .9.4 1.700 1 2.200V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.800c.6-.5 1-1.300 1-2.200V6c0-3.500-3.600-4-8-4s-8 .5-8 4zm3.500 1a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm9 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zM6 11V6h12v5z',
+  bateau:'M20 21c-1.400 0-2.800-.5-4-1.300-2.400 1.700-5.600 1.700-8 0C6.800 20.500 5.400 21 4 21H2v2h2c1.400 0 2.700-.3 4-1 2.500 1.300 5.500 1.300 8 0 1.300.7 2.600 1 4 1h2v-2zM4 19c1.600 0 3-.9 4-2 1 1.100 2.400 2 4 2s3-.9 4-2c1 1.100 2.400 2 4 2l1.900-6.700c.1-.5 0-1-.6-1.300L20 10.600V6a2 2 0 0 0-2-2h-3V1H9v3H6a2 2 0 0 0-2 2v4.600l-1.300.4c-.6.3-.8.8-.6 1.300zM6 6h12v4L12 8l-6 2z'
+}[/avion|plane|flight|vol/.test(m)?'avion':/bus|voiture/.test(m)?'bus':/bat|ferry|boat/.test(m)?'bateau':'']||'M12 2c-4 0-8 .5-8 4v9.500A3.500 3.500 0 0 0 7.500 19L6 20.500v.5h2.200l2-2h3.600l2 2H18v-.5L16.500 19a3.500 3.500 0 0 0 3.500-3.500V6c0-3.500-3.600-4-8-4zM7.500 17a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3.500-7H6V6h5zm2 0V6h5v4zm3.500 7a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'}"/></svg>`;
 /* itinéraire à pied depuis la position actuelle (pas d'origine) */
 const goUrl=(st,i)=>'https://www.google.com/maps/dir/?api=1&destination='+st[i].lat+','+st[i].lon+'&travelmode=walking';
 const PAYS={AT:'Autriche',CH:'Suisse',CV:'Cap-Vert',ES:'Espagne',FR:'France',GB:'Royaume-Uni',HR:'Croatie',IT:'Italie',MA:'Maroc',PT:'Portugal',TH:'Thaïlande',US:'États-Unis',DE:'Allemagne',BE:'Belgique',NL:'Pays-Bas',GR:'Grèce',IE:'Irlande',CZ:'Tchéquie',HU:'Hongrie',PL:'Pologne',NO:'Norvège',SE:'Suède',DK:'Danemark',IS:'Islande',JP:'Japon',CA:'Canada',MX:'Mexique',TN:'Tunisie',TR:'Turquie',MT:'Malte'};
