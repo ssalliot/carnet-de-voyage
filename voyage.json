@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -404,7 +404,9 @@
      "programme": [
       "Grosse journée de train : passage du col du Brenner",
       "Soirée dans la vieille ville illuminée",
-      "Bars à 13 min à pied : Treibhaus et Zappa Music Bar"
+      "17h30 : bar Treibhaus (à 13 min à pied), une Zipfer sinon rien !",
+      "Zappa Music Bar : bière non filtrée",
+      "Billard"
      ],
      "hotel": {
       "nom": "Hotel Neue Post",
@@ -426,8 +428,8 @@
      "ville": "innsbruck",
      "titre": "Innsbruck",
      "programme": [
-      "10h00 : city walk de Innsbruck (audioguide dans le guide)",
-      "Après-midi : Audioversum, le musée du son et des perceptions",
+      "9h30 : montée au sommet de la Nordkette, rendez-vous à la station du Hungerburgbahn (Rennweg 3)",
+      "17h00 : city walk de Innsbruck (audioguide dans le guide)",
       "20h30 : soirée tyrolienne avec la famille Gundolf"
      ],
      "hotel": {
@@ -436,8 +438,8 @@
      },
      "lieux": [
       {
-       "nom": "Audioversum",
-       "q": "Audioversum Innsbruck"
+       "nom": "Station Hungerburgbahn",
+       "q": "Hungerburgbahn Station, Rennweg 3, Innsbruck"
       }
      ]
     },
