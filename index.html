@@ -607,7 +607,6 @@ function guides(){
   $('#guides').innerHTML=gids().map(id=>{
     const g=V.guides[id],w=g.walk||{stops:[]},vs=V.villes.filter(c=>gid(c)===id),c=vs[0],nom=gname(id);
     const dates=vs.map(x=>esc(lab(x.du))+' → '+esc(lab(x.au))).join(' · ');
-    const gl=(g.concerts||[]).slice(0,MAX);const gigs=gl.map((x,i)=>{const d=pd(x.date);return `<div class="gig${i>=VIS?' xtra':''}"><div class="d"><span class="dd">${d.getDate()}<small>${JOURS[d.getDay()]} ${MOIS[d.getMonth()]}</small></span><span class="dm">${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}</span></div><div><b>${esc(x.nom)}</b> · ${esc(x.lieu)} · ${esc(x.heure)}<br><span style="color:var(--mute);font-size:15px">${E(x.txt)}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--red);font-size:14px">Infos</a>`:''}</div></div>`}).join('');
     const nb=Math.min((g.bars||[]).length,MAX),nr=Math.min((g.restos||[]).length,MAX);
     const ttl=(n,w,ws)=>n>=4?`Top ${n} des ${ws}`:n>1?`Les ${n} ${ws}`:`Le ${w}`;
     const KEBAB=`<a class="fold kb" href="https://www.google.com/maps/search/?api=1&query=kebab" target="_blank" rel="noopener">Kebab de fin de soirée</a>`;
@@ -620,7 +619,6 @@ function guides(){
       <p>${E(g.intro)}</p>
     </div></div>
     ${bars}${restos}
-    ${gigs?`<div class="box fl" style="border-color:var(--red)"><h3 class="gh">Concerts<span class="hand">rock et metal pendant ton séjour</span></h3><div class="gigs">${gigs}</div><div class="gfold">${foldBtn(gl.length)}</div></div>`:''}
     <div class="box"><div class="walkhead"><h3 style="margin:0">À faire à ${esc(nom)}</h3><div class="nav2"><button aria-label="Activités précédentes" data-asc="${id}-acts" data-dir="-1">‹</button><button aria-label="Activités suivantes" data-asc="${id}-acts" data-dir="1">›</button></div></div><div class="acts" id="${id}-acts" tabindex="0">${acts(g,nom)}</div></div>
     <div class="box" id="${id}-walk"><div class="walkhead"><h3>City walk <span class="hand">${esc(w.duree||'')}</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn agbtn" data-ag="${id}">Audioguide</button><button class="btn" type="button" data-map="${id}" aria-expanded="false">Carte</button>
