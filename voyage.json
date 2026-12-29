@@ -468,7 +468,10 @@
      "programme": [
       "13h00 : city walk de Salzbourg, partie 1 (audioguide dans le guide)",
       "14h00 : déjeuner au Rirzerwirt",
-      "15h00 : city walk de Salzbourg, partie 2"
+      "15h00 : city walk de Salzbourg, partie 2",
+      "16h00 : échange du voucher City Pass",
+      "17h00 : visite de la maison d’enfance de Mozart",
+      "20h00 : visite du central et sortie dans les bars"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -478,6 +481,10 @@
       {
        "nom": "Rirzerwirt",
        "q": "Rirzerwirt Salzburg"
+      },
+      {
+       "nom": "Maison natale de Mozart",
+       "q": "Mozarts Geburtshaus Salzburg"
       }
      ]
     },
@@ -486,7 +493,9 @@
      "ville": "salzburg",
      "titre": "Salzbourg",
      "programme": [
-      "City pass pris : voucher à échanger, activités à choisir",
+      "10h00 : DomQuartier (musée)",
+      "12h00 : marché de Noël de Salzbourg",
+      "14h00 : forteresse de Hohensalzburg",
       "17h00 : concert de Mozart au château Mirabell"
      ],
      "hotel": {
@@ -494,6 +503,18 @@
       "q": "a&o Salzburg Hauptbahnhof"
      },
      "lieux": [
+      {
+       "nom": "DomQuartier",
+       "q": "DomQuartier Salzburg"
+      },
+      {
+       "nom": "Marché de Noël",
+       "q": "Christkindlmarkt Domplatz Salzburg"
+      },
+      {
+       "nom": "Forteresse de Hohensalzburg",
+       "q": "Festung Hohensalzburg"
+      },
       {
        "nom": "Château Mirabell",
        "q": "Schloss Mirabell Salzburg"
@@ -553,6 +574,7 @@
      "ville": "vienne",
      "titre": "Vienne",
      "programme": [
+      "Aller à Bratislava ?",
       "Activité à caler"
      ],
      "hotel": {
