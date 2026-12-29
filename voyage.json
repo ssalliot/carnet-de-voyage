@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-29",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -428,9 +428,11 @@
      "ville": "innsbruck",
      "titre": "Innsbruck",
      "programme": [
-      "9h00 : petit-déj au Ruetz",
-      "9h30 : montée au sommet de la Nordkette, rendez-vous à la station du Hungerburgbahn (Rennweg 3)",
-      "17h00 : city walk de Innsbruck (audioguide dans le guide)",
+      "9h00 : achat d’une écharpe tour de cou",
+      "9h30 : petit-déj au Ruetz",
+      "10h00 : montée au sommet de la Nordkette",
+      "12h00 : schnaps, bière et déjeuner au sommet !",
+      "14h00 : city walk de Innsbruck (audioguide dans le guide)",
       "20h30 : soirée tyrolienne avec la famille Gundolf"
      ],
      "hotel": {
@@ -464,26 +466,39 @@
       }
      ],
      "programme": [
-      "City walk de Salzbourg (audioguide dans le guide)",
-      "Restos et bars à trouver"
+      "13h00 : city walk de Salzbourg, partie 1 (audioguide dans le guide)",
+      "14h00 : déjeuner au Rirzerwirt",
+      "15h00 : city walk de Salzbourg, partie 2"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
       "q": "a&o Salzburg Hauptbahnhof"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Rirzerwirt",
+       "q": "Rirzerwirt Salzburg"
+      }
+     ]
     },
     {
      "date": "2026-12-30",
      "ville": "salzburg",
      "titre": "Salzbourg",
      "programme": [
-      "City pass pris, activités à choisir",
-      "Concert de Mozart à trouver"
+      "City pass pris : voucher à échanger, activités à choisir",
+      "17h00 : concert de Mozart au château Mirabell"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
       "q": "a&o Salzburg Hauptbahnhof"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Château Mirabell",
+       "q": "Schloss Mirabell Salzburg"
+      }
+     ]
     },
     {
      "date": "2026-12-31",
