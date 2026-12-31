@@ -179,6 +179,19 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 </div></section>
 
 <style>
+#nouvelan{padding:34px 0 20px}
+.nag{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.nac{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.nac h3{font-size:22px;margin:0}
+.nac .sty{color:var(--red);font-weight:800}
+.nac .hr{color:var(--mute);font-size:14px}
+.nac ul{margin:0;padding-left:18px;font-size:15px}
+.nac .btn{margin-top:auto;align-self:flex-start}
+.nai{margin:0 0 16px;padding:12px 16px 12px 34px;border-radius:14px;background:var(--pine2);color:#fff}
+</style>
+<section id="nouvelan" class="view" hidden><div class="wrap" id="nawrap"></div></section>
+
+<style>
 #route{padding:40px 0 20px}
 .routebox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .map{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px}
@@ -436,7 +449,7 @@ function header(){
   $('#soustitre').textContent=V.sousTitre+' · du '+lab(V.debut)+' au '+lab(V.fin)+' '+V.fin.slice(0,4);
   $('#maj').textContent=lab(D.maj);
   const gEnd=g=>V.villes.filter(c=>c.du&&gid(c)===g).map(c=>c.au||c.du).sort().pop()||'',G=gids(),Gn=G.filter(g=>gEnd(g)>=today),Gp=G.filter(g=>gEnd(g)<today);
-  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a>`+[...Gn,...Gp].map(g=>`<a href="#${g}"${Gp.includes(g)?' class="past"':''}>${esc(gname(g))}</a>`).join('')+`<a href="#route">Le trajet</a>`;
+  $('#navtop').innerHTML=`<a href="#jour">Aujourd'hui</a>`+(V.nouvelan&&today<=V.nouvelan.jusqu?'<a href="#nouvelan">Nouvel An</a>':'')+[...Gn,...Gp].map(g=>`<a href="#${g}"${Gp.includes(g)?' class="past"':''}>${esc(gname(g))}</a>`).join('')+`<a href="#route">Le trajet</a>`;
   header2();irTrains();routeExtra();
 }
 function header2(){const n=Math.round((pd(V.debut)-pd(today))/864e5),st=$('#status');
@@ -602,6 +615,10 @@ function acts(g,nom){
   const ta=`<a aria-label="Voir sur Tripadvisor" class="act brand ta" href="https://www.tripadvisor.fr/Search?q=${encodeURIComponent(g.ta||nom)}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/7/73/Tripadvisor_2025_Logo.svg" alt="Tripadvisor" loading="lazy"></a>`;
   const gy=`<a aria-label="Voir sur GetYourGuide" class="act brand gyg" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"></a>`;
   return L.map((a,i)=>`<a class="act" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
+}
+function nouvelan(){
+  const n=V.nouvelan;if(!n){$('#nawrap').innerHTML='';return}
+  $('#nawrap').innerHTML=`<div class="sect-t"><h2>${esc(n.titre)}</h2><span class="hand" style="font-size:22px;color:var(--mute)">${esc(n.sous)}</span></div><ul class="nai">${n.infos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="nag">${n.scenes.map(s=>`<article class="nac"><h3>${esc(s.nom)}</h3><div class="sty">${esc(s.style)}</div><div class="hr">${esc(s.heures)}</div>${s.prog.length?`<ul>${s.prog.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(s.nom)}">J'y vais</a></article>`).join('')}</div>`;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
@@ -845,7 +862,7 @@ function view(){
 function setTrip(t,keepHash){
   if(AG.c){AG.on=false;try{speechSynthesis.cancel()}catch(e){};gps(false);$('#ag').classList.remove('on');AG.c=null}
   V=t;try{localStorage.setItem('bv-trip',t.id)}catch(e){}
-  cur=defDay();header();pick(cur);guides();setTimeout(fitActs,0);
+  cur=defDay();header();pick(cur);guides();nouvelan();setTimeout(fitActs,0);
   if(!keepHash&&location.hash&&location.hash!=='#jour'){history.replaceState(null,'',location.pathname+location.search);}
   view();
 }

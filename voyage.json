@@ -2582,6 +2582,115 @@
       4.36
      ]
     ]
+   },
+   "nouvelan": {
+    "titre": "Nouvel An à Vienne",
+    "sous": "Silvesterpfad · entrée gratuite",
+    "jusqu": "2027-01-01",
+    "infos": [
+     "Minuit : la Pummerin sonne, puis Le Beau Danube bleu sur les scènes",
+     "Métro Stephansplatz fermé à partir de 21h (descends à Herrengasse, Stubentor ou Schwedenplatz)",
+     "Le métro roule dans la nuit ; trams du Ring déviés dès 19h environ",
+     "Interdits : pétards, verre, bouteilles en plastique, canettes, alcool apporté"
+    ],
+    "scenes": [
+     {
+      "nom": "Stephansplatz",
+      "q": "Stephansplatz, 1010 Wien",
+      "style": "Valse, opérette, big band",
+      "heures": "14h à 2h",
+      "prog": [
+       "14h00 : cours de valse",
+       "14h15 à 16h15 : Barbara Helfgott & Rondo Vienna",
+       "17h30 à 1h05 : Orchester der Neuen Operette Wien, en alternance",
+       "18h30 à 0h10 : Bernd Fröhlich Orchester",
+       "1h10 à 2h : valse et big band"
+      ]
+     },
+     {
+      "nom": "Graben",
+      "q": "Graben, 1010 Wien",
+      "style": "Valse : initiation gratuite",
+      "heures": "14h à 2h",
+      "prog": [
+       "Tanzschule Schwebach : viens apprendre les pas et danser"
+      ]
+     },
+     {
+      "nom": "Am Hof",
+      "q": "Am Hof, 1010 Wien",
+      "style": "Rock, pop, funk, soul",
+      "heures": "14h à 2h",
+      "prog": [
+       "16h00 : Carl Avory & The Establishment (funk, soul)",
+       "18h10 : The FreeMenSingers (rock acoustique)",
+       "20h20 : Stereoparty",
+       "22h50 : Tha Family",
+       "1h00 : DJ Kristian Martin"
+      ]
+     },
+     {
+      "nom": "Freyung",
+      "q": "Freyung, 1010 Wien",
+      "style": "Salsa et latino, live et DJ",
+      "heures": "14h à 2h (enfants jusqu’à 18h)",
+      "prog": [
+       "19h00 : Wiener Wahnsinn",
+       "20h40 : Corcovado Salsa Club",
+       "22h40 : Carla Natascha",
+       "1h00 : DJ T-Jah"
+      ]
+     },
+     {
+      "nom": "Neuer Markt",
+      "q": "Neuer Markt, 1010 Wien",
+      "style": "Salsa, bachata, merengue, puis disco 70-90 et pop",
+      "heures": "14h à 2h",
+      "prog": [
+       "14h à 18h : DJ Steve Manera & Tanita (latino)",
+       "18h à 2h : DJ Sustep & DJ MC (disco, pop)"
+      ]
+     },
+     {
+      "nom": "Kärntner Straße",
+      "q": "Kärntner Straße, 1010 Wien",
+      "style": "Même son que Neuer Markt (latino puis disco, pop)",
+      "heures": "14h à 2h",
+      "prog": []
+     },
+     {
+      "nom": "Rathausplatz",
+      "q": "Rathausplatz, 1010 Wien",
+      "style": "Pop et DJ",
+      "heures": "22h à 2h",
+      "prog": [
+       "22h00 : DJ Alex List",
+       "23h00 : Millennial Gems & More (reprises pop)",
+       "1h00 : DJ Alex List"
+      ]
+     },
+     {
+      "nom": "Prater, Riesenradplatz",
+      "q": "Riesenradplatz, 1020 Wien",
+      "style": "DJ et live",
+      "heures": "18h à 2h",
+      "prog": [
+       "18h00 : DJ Radio Arabella",
+       "20h00 : DJ Simon",
+       "22h00 : Sam Brisbe & Friends (live)",
+       "Contrôle à l’entrée : pas de gros sacs ni de bouteilles"
+      ]
+     },
+     {
+      "nom": "Viper Room (hors parcours)",
+      "q": "Viper Room Wien",
+      "style": "Gothique, post-rock",
+      "heures": "horaire à vérifier",
+      "prog": [
+       "L’idée notée dans ton programme"
+      ]
+     }
+    ]
    }
   },
   {
