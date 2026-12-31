@@ -2690,7 +2690,63 @@
        "L’idée notée dans ton programme"
       ]
      }
-    ]
+    ],
+    "parcours": {
+     "titre": "Mon parcours depuis l’hôtel",
+     "depart": "Hotel Bellevue Wien",
+     "note": "Horaires et temps de trajet approximatifs : reste plus longtemps où ça te plaît.",
+     "etapes": [
+      {
+       "h": "17h15",
+       "nom": "Am Hof",
+       "q": "Am Hof, 1010 Wien",
+       "txt": "Rock acoustique avec The FreeMenSingers à 18h10",
+       "trajet": "U4 puis U2 jusqu’à Schottentor et à pied, env. 25 min"
+      },
+      {
+       "h": "19h00",
+       "nom": "Graben",
+       "q": "Graben, 1010 Wien",
+       "txt": "Initiation à la valse",
+       "trajet": "5 min à pied"
+      },
+      {
+       "h": "19h45",
+       "nom": "Stephansplatz",
+       "q": "Stephansplatz, 1010 Wien",
+       "txt": "Valse, opérette et big band, avant la grosse foule",
+       "trajet": "3 min à pied"
+      },
+      {
+       "h": "20h30",
+       "nom": "Neuer Markt",
+       "q": "Neuer Markt, 1010 Wien",
+       "txt": "Disco et pop, en passant par la Kärntner Straße",
+       "trajet": "8 min à pied"
+      },
+      {
+       "h": "21h15",
+       "nom": "Freyung",
+       "q": "Freyung, 1010 Wien",
+       "txt": "Salsa avec le Corcovado Salsa Club (jusqu’à 22h20)",
+       "trajet": "15 min à pied, sans repasser par Stephansplatz"
+      },
+      {
+       "h": "22h15",
+       "nom": "Rathausplatz",
+       "q": "Rathausplatz, 1010 Wien",
+       "txt": "Pop en live dès 23h, minuit et Le Beau Danube bleu",
+       "trajet": "10 min à pied ; arrive tôt, ça se remplit"
+      },
+      {
+       "h": "0h30",
+       "nom": "Retour à l’hôtel",
+       "q": "Hotel Bellevue Wien",
+       "txt": "Au lit, ou un dernier morceau avant",
+       "trajet": "U2 puis U4 jusqu’à Friedensbrücke, env. 20 min"
+      }
+     ]
+    }
    }
   },
   {

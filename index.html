@@ -188,6 +188,10 @@ body.sub #mini{display:none}body.sub .hd{grid-template-columns:1fr}body.sub .hd{
 .nac ul{margin:0;padding-left:18px;font-size:15px}
 .nac .btn{margin-top:auto;align-self:flex-start}
 .nai{margin:0 0 16px;padding:12px 16px 12px 34px;border-radius:14px;background:var(--pine2);color:#fff}
+.nap{list-style:none;margin:0 0 22px;padding:0}
+.nap li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.nap .h{font:800 17px/1.3 Archivo,sans-serif;color:var(--red)}
+.nap b{font-size:18px}.nap p{margin:2px 0;font-size:15px}.nap small{display:block;color:var(--mute);margin-bottom:6px}
 </style>
 <section id="nouvelan" class="view" hidden><div class="wrap" id="nawrap"></div></section>
 
@@ -616,9 +620,14 @@ function acts(g,nom){
   const gy=`<a aria-label="Voir sur GetYourGuide" class="act brand gyg" href="${esc(g.gyg||'https://www.getyourguide.fr/s/?q='+encodeURIComponent(nom))}" target="_blank" rel="noopener"><img class="blogo" src="https://upload.wikimedia.org/wikipedia/commons/d/dc/GetYourGuide_Logo.svg" alt="GetYourGuide" loading="lazy"></a>`;
   return L.map((a,i)=>`<a class="act" href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.nom)}</b><span>${E(a.txt)}</span><em>Voir et réserver →</em></a>`).join('')+ta+gy;
 }
+function parcours(p){
+  if(!p)return '';
+  const url=(e,i)=>'https://www.google.com/maps/dir/?api=1'+(i?'':'&origin='+encodeURIComponent(p.depart)+'&travelmode=transit')+'&destination='+encodeURIComponent(e.q);
+  return `<h3>${esc(p.titre)}</h3><p>${esc(p.note)}</p><ol class="nap">${p.etapes.map((e,i)=>`<li><span class="h">${esc(e.h)}</span><div><b>${esc(e.nom)}</b><p>${esc(e.txt)}</p><small>${esc(e.trajet)}</small><a class="btn go" href="${url(e,i)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(e.nom)}">J'y vais</a></div></li>`).join('')}</ol><h3>Toutes les scènes</h3>`;
+}
 function nouvelan(){
   const n=V.nouvelan;if(!n){$('#nawrap').innerHTML='';return}
-  $('#nawrap').innerHTML=`<div class="sect-t"><h2>${esc(n.titre)}</h2><span class="hand" style="font-size:22px;color:var(--mute)">${esc(n.sous)}</span></div><ul class="nai">${n.infos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="nag">${n.scenes.map(s=>`<article class="nac"><h3>${esc(s.nom)}</h3><div class="sty">${esc(s.style)}</div><div class="hr">${esc(s.heures)}</div>${s.prog.length?`<ul>${s.prog.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(s.nom)}">J'y vais</a></article>`).join('')}</div>`;
+  $('#nawrap').innerHTML=`<div class="sect-t"><h2>${esc(n.titre)}</h2><span class="hand" style="font-size:22px;color:var(--mute)">${esc(n.sous)}</span></div><ul class="nai">${n.infos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${parcours(n.parcours)}<div class="nag">${n.scenes.map(s=>`<article class="nac"><h3>${esc(s.nom)}</h3><div class="sty">${esc(s.style)}</div><div class="hr">${esc(s.heures)}</div>${s.prog.length?`<ul>${s.prog.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(s.nom)}">J'y vais</a></article>`).join('')}</div>`;
 }
 function guides(){
   $('#guides').innerHTML=gids().map(id=>{
