@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29",
+ "maj": "2026-12-31",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -471,7 +471,7 @@
       "15h00 : city walk de Salzbourg, partie 2",
       "16h00 : échange du voucher City Pass",
       "17h00 : visite de la maison d’enfance de Mozart",
-      "20h00 : visite du central et sortie dans les bars"
+      "20h00 : sortie au Shamrock"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -485,6 +485,10 @@
       {
        "nom": "Maison natale de Mozart",
        "q": "Mozarts Geburtshaus Salzburg"
+      },
+      {
+       "nom": "Shamrock",
+       "q": "Shamrock Irish Pub Salzburg"
       }
      ]
     },
@@ -496,7 +500,9 @@
       "10h00 : DomQuartier (musée)",
       "12h00 : marché de Noël de Salzbourg",
       "14h00 : forteresse de Hohensalzburg",
-      "17h00 : concert de Mozart au château Mirabell"
+      "17h00 : concert de Mozart au château Mirabell",
+      "21h00 : Heavy Rotation Bar, avec la serveuse qui connaissait Volbeat",
+      "23h00 : grec au 7 Döner"
      ],
      "hotel": {
       "nom": "a&o Salzburg Hauptbahnhof",
@@ -518,6 +524,14 @@
       {
        "nom": "Château Mirabell",
        "q": "Schloss Mirabell Salzburg"
+      },
+      {
+       "nom": "Heavy Rotation Bar",
+       "q": "Heavy Rotation Bar Salzburg"
+      },
+      {
+       "nom": "7 Döner",
+       "q": "7 Döner Salzburg"
       }
      ]
     },
