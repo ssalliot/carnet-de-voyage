@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-02",
  "taux": {
   "date": "2026-12-14",
   "src": "Banque centrale européenne, Bank Al-Maghrib",
@@ -575,20 +575,29 @@
      "ville": "vienne",
      "titre": "Vienne · Jour de l'An",
      "programme": [
-      "City walk de Vienne (audioguide dans le guide)",
-      "Activité à caler (beaucoup de commerces fermés, les musées ouvrent souvent)"
+      "9h30 : petit-déj au McDo",
+      "10h00 : city walk de Vienne (audioguide dans le guide)",
+      "16h00 : visite de la Karlskirche",
+      "18h00 : visite en voiture électrique",
+      "20h00 : billard",
+      "22h30 : falafels chez Ali, trop c’est trop !"
      ],
      "hotel": {
       "nom": "Hotel Bellevue Wien",
       "q": "Hotel Bellevue Wien"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Karlskirche",
+       "q": "Karlskirche Wien"
+      }
+     ]
     },
     {
      "date": "2027-01-02",
      "ville": "vienne",
      "titre": "Vienne",
      "programme": [
-      "Aller à Bratislava ?",
       "Activité à caler"
      ],
      "hotel": {
