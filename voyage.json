@@ -598,9 +598,10 @@
      "ville": "vienne",
      "titre": "Vienne",
      "programme": [
+      "11h15 : petit-déjeuner chez Aïda",
       "La saucisse au Würstelstand",
       "Café Central pour un chocolat liégeois",
-      "Histoire de Vienne en 5D",
+      "15h00 : histoire de Vienne en 5D (billets dans Wallet)",
       "Château de Schönbrunn",
       "Bon resto pour le soir"
      ],
@@ -609,6 +610,10 @@
       "q": "Hotel Bellevue Wien"
      },
      "lieux": [
+      {
+       "nom": "Aïda (petit-déj)",
+       "q": "Café Aida Wien"
+      },
       {
        "nom": "Café Central",
        "q": "Café Central Wien"
