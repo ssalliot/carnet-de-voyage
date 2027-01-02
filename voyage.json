@@ -598,12 +598,30 @@
      "ville": "vienne",
      "titre": "Vienne",
      "programme": [
-      "Activité à caler"
+      "La saucisse au Würstelstand",
+      "Café Central pour un chocolat liégeois",
+      "Histoire de Vienne en 5D",
+      "Château de Schönbrunn",
+      "Bon resto pour le soir"
      ],
      "hotel": {
       "nom": "Hotel Bellevue Wien",
       "q": "Hotel Bellevue Wien"
-     }
+     },
+     "lieux": [
+      {
+       "nom": "Café Central",
+       "q": "Café Central Wien"
+      },
+      {
+       "nom": "Time Travel Vienna (5D)",
+       "q": "Time Travel Vienna"
+      },
+      {
+       "nom": "Château de Schönbrunn",
+       "q": "Schloss Schönbrunn Wien"
+      }
+     ]
     },
     {
      "date": "2027-01-03",
